@@ -60,3 +60,6 @@ diagnosis_results.txt
 data_prepare/readme.md
 README.md
 .gitignore
+appendix_v3.pdf
+avhubert_fairseq_compat.patch
+./data_prepare/whisper/ckps/tiny.pt
