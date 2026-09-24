@@ -1,0 +1,38 @@
+diff --git a/avhubert/hubert.py b/avhubert/hubert.py
+index 93b6f44..7e1575e 100644
+--- a/avhubert/hubert.py
++++ b/avhubert/hubert.py
+@@ -63,6 +63,21 @@ MASKING_DISTRIBUTION_CHOICES = ChoiceEnum(
+ 
+ @dataclass
+ class AVHubertConfig(FairseqDataclass):
++    layer_type: str = field(
++        default="transformer", metadata={"help": "encoder layer type"}
++    )
++    checkpoint_activations: bool = field(
++        default=False, metadata={"help": "checkpoint activations"}
++    )
++    max_positions: int = field(
++        default=100000, metadata={"help": "max positions"}
++    )
++    required_seq_len_multiple: int = field(
++        default=2,
++        metadata={
++            "help": "pad to this multiple"
++        },
++    )
+     label_rate: int = II("task.label_rate")
+     input_modality: str = II("task.input_modality")
+     extractor_mode: EXTRACTOR_MODE_CHOICES = field(
+diff --git a/avhubert/hubert_pretraining.py b/avhubert/hubert_pretraining.py
+index 9815dfb..b9824ca 100644
+--- a/avhubert/hubert_pretraining.py
++++ b/avhubert/hubert_pretraining.py
+@@ -148,6 +148,7 @@ class AVHubertPretrainingConfig(FairseqDataclass):
+     image_std: float = field(
+         default=0.165, metadata={"help": "image std"})
+     modalities: Optional[List[str]] = field(default_factory=lambda: ["audio", "video"], metadata={'help': 'modalities to load'})
++    input_modality: Optional[str] = field(default=None, metadata={'help': 'input modality'})
+     is_s2s: bool=field(default=False, metadata={'help': 'seq2seq fine-tuning only'})
+     tokenizer_bpe_name: Optional[str] = field(default=None, metadata={'help': 'tokenizer model name'})
+     tokenizer_bpe_model: Optional[str] = field(default=None, metadata={'help': 'tokenizer model path'})
